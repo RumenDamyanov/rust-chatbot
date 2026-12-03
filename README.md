@@ -6,7 +6,6 @@
 [![codecov](https://codecov.io/gh/RumenDamyanov/rust-chatbot/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/rust-chatbot)
 [![crates.io](https://img.shields.io/crates/v/rumenx-chatbot.svg)](https://crates.io/crates/rumenx-chatbot)
 [![docs.rs](https://docs.rs/rumenx-chatbot/badge.svg)](https://docs.rs/rumenx-chatbot)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
 `rumenx-chatbot` keeps a conversation, checks the next user message, and asks a model for the reply. The model is a trait. This crate includes an echo model and a scripted model so tests and local tools do not need a network. It can also build an OpenAI-compatible JSON body. It does not send that body.
 
