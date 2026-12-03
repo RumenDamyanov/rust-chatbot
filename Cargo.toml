@@ -1,0 +1,29 @@
+[package]
+name = "rumenx-chatbot"
+version = "0.1.0-beta.1"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Rumen Damyanov <contact@rumenx.com>"]
+description = "Conversation state, message checks, and a model trait for chat replies"
+license = "MIT"
+repository = "https://github.com/RumenDamyanov/rust-chatbot"
+homepage = "https://github.com/RumenDamyanov/rust-chatbot"
+readme = "README.md"
+keywords = ["chat", "chatbot", "llm", "conversation"]
+categories = ["text-processing"]
+include = [
+    "/src/**",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/LICENSE.md",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CODE_OF_CONDUCT.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/FUNDING.md",
+    "/Makefile",
+]
+
+[dependencies]
+thiserror = "2"
