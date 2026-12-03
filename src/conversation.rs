@@ -68,7 +68,8 @@ impl Conversation {
             self.messages.pop();
             return Err(Error::Required("reply"));
         }
-        self.messages.push(Message::new(Role::Assistant, reply.clone())?);
+        self.messages
+            .push(Message::new(Role::Assistant, reply.clone())?);
         self.trim();
         Ok(reply)
     }
@@ -88,7 +89,11 @@ impl Conversation {
     }
 
     fn trim(&mut self) {
-        let system = if self.messages.first().is_some_and(|message| message.role == Role::System) {
+        let system = if self
+            .messages
+            .first()
+            .is_some_and(|message| message.role == Role::System)
+        {
             1
         } else {
             0

@@ -1,6 +1,6 @@
 use crate::{
-    openai_chat_body, Conversation, EchoModel, Error, Limits, Message, Model, Role, ScriptedModel,
-    Window,
+    Conversation, EchoModel, Error, Limits, Message, Model, Role, ScriptedModel, Window,
+    openai_chat_body,
 };
 
 struct Fixed(&'static str);
@@ -13,21 +13,19 @@ impl Model for Fixed {
 
 #[test]
 fn echo_and_script_answer() {
-    let mut conversation = Conversation::new(
-        Some("Be brief."),
-        Limits { max_chars: 20 },
-        4,
-    )
-    .unwrap();
+    let mut conversation =
+        Conversation::new(Some("Be brief."), Limits { max_chars: 20 }, 4).unwrap();
     conversation.block("secret").unwrap();
     let echo = conversation.ask(&EchoModel, "Hello").unwrap();
     assert_eq!(echo, "Hello");
     let script = ScriptedModel::new(vec![("Hello".into(), "Hi".into())]).unwrap();
     assert_eq!(conversation.ask(&script, "Hello").unwrap(), "Hi");
-    assert!(conversation
-        .messages()
-        .iter()
-        .any(|message| message.role == Role::System));
+    assert!(
+        conversation
+            .messages()
+            .iter()
+            .any(|message| message.role == Role::System)
+    );
     assert_eq!(
         ScriptedModel::new(vec![("Nope".into(), "Hi".into())])
             .unwrap()
@@ -71,15 +69,21 @@ fn checks_messages_and_counts_clients() {
     let mut conversation = Conversation::new(None, Limits { max_chars: 3 }, 2).unwrap();
     assert_eq!(conversation.block(" "), Err(Error::Required("phrase")));
     conversation.block("Bad").unwrap();
-    assert_eq!(conversation.ask(&EchoModel, " "), Err(Error::Required("message")));
+    assert_eq!(
+        conversation.ask(&EchoModel, " "),
+        Err(Error::Required("message"))
+    );
     assert_eq!(conversation.ask(&EchoModel, "abcd"), Err(Error::TooLong(3)));
     assert_eq!(conversation.ask(&EchoModel, "bad"), Err(Error::Blocked));
-    assert_eq!(Message::new(Role::Assistant, " "), Err(Error::Required("message")));
-    assert_eq!(EchoModel.complete(&[]), Err(Error::Required("user message")));
     assert_eq!(
-        ScriptedModel::new(vec![]),
-        Err(Error::Required("reply"))
+        Message::new(Role::Assistant, " "),
+        Err(Error::Required("message"))
     );
+    assert_eq!(
+        EchoModel.complete(&[]),
+        Err(Error::Required("user message"))
+    );
+    assert_eq!(ScriptedModel::new(vec![]), Err(Error::Required("reply")));
     assert_eq!(
         ScriptedModel::new(vec![(" ".into(), "Hi".into())]),
         Err(Error::Required("reply"))
@@ -122,7 +126,10 @@ fn builds_an_openai_request_body() {
     assert!(body.contains("\\n"));
     assert!(body.contains("\\r"));
     assert!(body.contains("\\u0001"));
-    assert_eq!(openai_chat_body(" ", &messages), Err(Error::Required("model")));
+    assert_eq!(
+        openai_chat_body(" ", &messages),
+        Err(Error::Required("model"))
+    );
     assert_eq!(
         openai_chat_body("gpt-test", &[]),
         Err(Error::Required("message"))

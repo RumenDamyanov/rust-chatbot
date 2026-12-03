@@ -12,7 +12,7 @@ mod model;
 
 pub use conversation::{Conversation, Limits, Window};
 pub use error::Error;
-pub use model::{openai_chat_body, EchoModel, Message, Model, Role, ScriptedModel};
+pub use model::{EchoModel, Message, Model, Role, ScriptedModel, openai_chat_body};
 
 #[cfg(test)]
 mod tests;
